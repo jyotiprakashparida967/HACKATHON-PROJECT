@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  textarea:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #B6F36A;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .bg-lab-grid {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(16, 25, 39, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 25, 39, 0.06) 1px, transparent 1px);
+  }
+
+  .dark .bg-lab-grid {
+    background-image:
+      linear-gradient(to right, rgba(164, 177, 192, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(164, 177, 192, 0.055) 1px, transparent 1px);
+  }
+
+  .lab-panel {
+    @apply bg-white dark:bg-[#142132] border border-slate-200/90 dark:border-white/[0.09] rounded-xl shadow-card dark:shadow-card-dark transition-[border-color,box-shadow,transform] duration-200;
+  }
+
+  .lab-panel-hover {
+    @apply lab-panel hover:-translate-y-[1px] hover:border-slate-300 dark:hover:border-[#67D8CB]/30;
+  }
+
+  .lab-surface {
+    @apply bg-[#EEF0EC]/70 dark:bg-[#101927] border border-slate-200/90 dark:border-white/[0.08] rounded-xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-[#090E17] bg-[#B6F36A] hover:bg-[#c5f882] border border-[#B6F36A] shadow-[0_8px_24px_-10px_rgba(182,243,106,0.55)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6F36A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F7F4] dark:focus-visible:ring-offset-[#090E17] disabled:opacity-45 disabled:pointer-events-none transition-all duration-150;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-slate-800 dark:text-[#F4F5F1] bg-white dark:bg-[#101927] border border-slate-300 dark:border-white/[0.12] hover:bg-slate-100 dark:hover:bg-[#142132] hover:border-slate-400 dark:hover:border-[#67D8CB]/40 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#67D8CB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F7F4] dark:focus-visible:ring-offset-[#090E17] disabled:opacity-45 disabled:pointer-events-none transition-all duration-150;
+  }
+
+  .section-eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.14em];
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes labGridDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+.animate-lab-grid {
+  animation: labGridDrift 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lab-grid {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(164, 177, 192, 0.24);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(164, 177, 192, 0.45);
+}
