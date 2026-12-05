@@ -25,7 +25,7 @@ export function createApp(aiClient?: AIClient) {
     process.env.CORS_ORIGIN || 'http://localhost:5173'
   )
     .split(',')
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   if (process.env.VERCEL_URL) {
@@ -39,7 +39,12 @@ export function createApp(aiClient?: AIClient) {
     cors({
       origin(origin, callback) {
         if (!origin) return callback(null, true);
-        if (allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+        const normalizedOrigin = origin.replace(/\/+$/, '');
+        if (
+          allowedOrigins.includes('*') ||
+          allowedOrigins.includes(normalizedOrigin) ||
+          /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalizedOrigin)
+        ) {
           return callback(null, true);
         }
         return callback(new Error('CORS_NOT_ALLOWED'));

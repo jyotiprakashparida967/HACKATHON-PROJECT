@@ -2,7 +2,7 @@ import type { ConceptCardData, TutorTurnResult } from '../types/tutor';
 
 const configuredBase = import.meta.env.VITE_API_BASE_URL?.trim();
 const API_BASE = configuredBase
-  ? `${configuredBase.replace(/\/+$/, '')}/api`
+  ? `${configuredBase.replace(/\/api\/?$/i, '').replace(/\/+$/, '')}/api`
   : '/api';
 
 export class ApiClientError extends Error {
