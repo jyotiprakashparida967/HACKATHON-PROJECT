@@ -63,10 +63,6 @@ export interface TutorTurnResult {
   visualizerState: VisualizerState;
 }
 
-function hasRemainingHints(_state: SessionState): boolean {
-  return true;
-}
-
 function buildResult(
   state: SessionState,
   response: AIRawResponse,

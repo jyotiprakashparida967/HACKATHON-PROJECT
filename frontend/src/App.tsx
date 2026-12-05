@@ -1,10 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { AmbientBackground } from './components/AmbientBackground';
 import { useTheme } from './hooks/useTheme';
 import { LandingPage } from './pages/LandingPage';
-import { LoginPage } from './pages/LoginPage';
-import { WorkspacePage } from './pages/WorkspacePage';
+
+const LoginPage = lazy(() =>
+  import('./pages/LoginPage').then((m) => ({ default: m.LoginPage }))
+);
+const WorkspacePage = lazy(() =>
+  import('./pages/WorkspacePage').then((m) => ({ default: m.WorkspacePage }))
+);
 
 type AppView = 'landing' | 'login' | 'workspace';
 
@@ -65,7 +70,14 @@ export const App: React.FC = () => {
       <div className="relative min-h-screen">
         <AmbientBackground />
         <div className="relative z-10">
-          <AnimatePresence mode="wait">
+          <Suspense
+            fallback={
+              <div className="min-h-screen flex items-center justify-center font-mono text-xs text-slate-500 dark:text-[#A4B1C0]">
+                Loading MINDORA Lab...
+              </div>
+            }
+          >
+            <AnimatePresence mode="wait">
       {view === 'workspace' ? (
         <motion.div
           key="workspace"
@@ -114,6 +126,7 @@ export const App: React.FC = () => {
         </motion.div>
       )}
           </AnimatePresence>
+          </Suspense>
         </div>
       </div>
     </MotionConfig>

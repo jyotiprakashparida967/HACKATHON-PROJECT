@@ -116,6 +116,17 @@ export function parseAndValidateAIJson(rawText: string): AIRawResponse {
   return validation.data;
 }
 
+const cachedClients = new Map<string, GoogleGenAI>();
+
+function getGeminiClient(apiKey: string): GoogleGenAI {
+  let client = cachedClients.get(apiKey);
+  if (!client) {
+    client = new GoogleGenAI({ apiKey });
+    cachedClients.set(apiKey, client);
+  }
+  return client;
+}
+
 export class GeminiAIClient implements AIClient {
   async evaluateTurn(context: PromptContext): Promise<AIRawResponse> {
     const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -128,7 +139,7 @@ export class GeminiAIClient implements AIClient {
 
     const modelName = process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
     const timeoutMs = Number(process.env.GEMINI_TIMEOUT_MS) || 20000;
-    const ai = new GoogleGenAI({ apiKey });
+    const ai = getGeminiClient(apiKey);
 
     let responseText = '';
     let timeoutHandle: ReturnType<typeof setTimeout> | undefined;

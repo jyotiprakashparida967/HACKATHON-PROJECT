@@ -44,6 +44,8 @@ export interface SessionState {
 }
 
 const RUNTIME_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
+let cachedSecretSource: string | undefined;
+let cachedDerivedSecret: string | undefined;
 
 function getHmacSecret(): string {
   const configured = process.env.SESSION_HMAC_SECRET?.trim();
@@ -55,10 +57,14 @@ function getHmacSecret(): string {
   }
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (apiKey && apiKey !== 'your_gemini_api_key_here') {
-    return crypto
-      .createHash('sha256')
-      .update(`mindora-session:${apiKey}`)
-      .digest('hex');
+    if (cachedSecretSource !== apiKey || !cachedDerivedSecret) {
+      cachedSecretSource = apiKey;
+      cachedDerivedSecret = crypto
+        .createHash('sha256')
+        .update(`mindora-session:${apiKey}`)
+        .digest('hex');
+    }
+    return cachedDerivedSecret;
   }
   return RUNTIME_FALLBACK_SECRET;
 }
